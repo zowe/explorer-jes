@@ -34,8 +34,8 @@ const INITIAL_STATE = Map({
 });
 
 function extractJobs(jobs) {
-    return jobs.map(job => {
-        return {
+    return List(jobs.map(job => {
+        return Map({
             jobName: job.jobname,
             jobId: job.jobid,
             label: `${job.jobname}:${job.jobid}`,
@@ -44,8 +44,8 @@ function extractJobs(jobs) {
             isToggled: false,
             selectionType: '',
             files: List(),
-        };
-    });
+        });
+    }));
 }
 
 function extractJob(job) {
